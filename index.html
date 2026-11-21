@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IMC</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #e8f5ff, #f4f0ff);
+      color: #243047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 14px 40px rgba(39, 57, 92, 0.12);
+    }
+    h1 { margin: 0 0 8px; text-align: center; color: #3558c8; }
+    .subtitle { text-align: center; margin: 0 0 26px; color: #65718a; }
+    label { display: block; font-weight: 700; margin: 16px 0 7px; }
+    input {
+      width: 100%; padding: 12px 14px; border: 1px solid #ccd4e2;
+      border-radius: 10px; font-size: 16px; outline: none;
+    }
+    input:focus { border-color: #5272df; box-shadow: 0 0 0 3px rgba(82,114,223,.15); }
+    button {
+      width: 100%; margin-top: 22px; padding: 13px;
+      border: 0; border-radius: 10px; background: #4565d8;
+      color: white; font-size: 16px; font-weight: 700; cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    button:hover { background: #304fbd; transform: translateY(-1px); }
+    #resultado {
+      display: none; margin-top: 22px; padding: 18px;
+      background: #f1f5ff; border-radius: 12px; text-align: center;
+    }
+    #resultado h2 { margin: 0 0 8px; font-size: 18px; }
+    #valor { font-size: 32px; font-weight: 800; color: #3558c8; margin: 8px 0; }
+    #categoria { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .nota { color: #65718a; font-size: 12px; line-height: 1.5; margin: 20px 0 0; }
+    .error { color: #b42318; font-weight: 700; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Calculadora de IMC</h1>
+    <p class="subtitle">Conoce tu Índice de Masa Corporal</p>
+
+    <form id="formulario">
+      <label for="peso">Peso (kilogramos)</label>
+      <input type="number" id="peso" placeholder="Ej. 65" min="1" step="0.1" required>
+
+      <label for="altura">Estatura (metros)</label>
+      <input type="number" id="altura" placeholder="Ej. 1.70" min="0.5" max="2.5" step="0.01" required>
+
+      <button type="submit">Calcular IMC</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <section id="resultado" aria-live="polite">
+      <h2>Tu resultado</h2>
+      <p id="valor"></p>
+      <p id="categoria"></p>
+      <p id="mensaje"></p>
+    </section>
+
+    <p class="nota">
+      El IMC es una estimación general y no sustituye una valoración médica.
+      Las categorías mostradas son orientativas para adultos.
+    </p>
+  </main>
+
+  <script>
+    const formulario = document.getElementById("formulario");
+    const resultado = document.getElementById("resultado");
+    const error = document.getElementById("error");
+
+    formulario.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const peso = parseFloat(document.getElementById("peso").value);
+      const altura = parseFloat(document.getElementById("altura").value);
+
+      error.textContent = "";
+      resultado.style.display = "none";
+
+      if (!Number.isFinite(peso) || !Number.isFinite(altura) || peso <= 0 || altura <= 0) {
+        error.textContent = "Ingresa un peso y una estatura válidos.";
+        return;
+      }
+
+      const imc = peso / (altura * altura);
+      let categoria;
+
+      if (imc < 18.5) {
+        categoria = "Bajo peso";
+      } else if (imc < 25) {
+        categoria = "Peso normal";
+      } else if (imc < 30) {
+        categoria = "Sobrepeso";
+      } else {
+        categoria = "Obesidad";
+      }
+
+      document.getElementById("valor").textContent = "IMC: " + imc.toFixed(2);
+      document.getElementById("categoria").textContent = categoria;
+      document.getElementById("mensaje").textContent =
+        "Esta clasificación es orientativa; consulta a un profesional para interpretar tu resultado.";
+      resultado.style.display = "block";
+    });
+  </script>
+</body>
+</html>
